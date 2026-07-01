@@ -8,8 +8,7 @@
     <meta name="description"
         content="JeanD · Artista, Productor y Fundador de Azael Studio. Descubre el universo del Trap Rosa." />
     <meta name="theme-color" content="#FF66B2" />
-    <link rel="icon"
-        href="images/JeanD SandMAN png.png" />
+    <link rel="icon" href="images/JeanD SandMAN png.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap"
@@ -826,12 +825,12 @@
         }
 
         /* ==========================================================
-           LANZAMIENTOS - CON FORMATO EMBED CORRECTO
+           LANZAMIENTOS - CON MODAL Y ETIQUETA "NUEVO"
            ========================================================== */
         .releases-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
+            gap: 24px;
             margin-top: 20px;
         }
 
@@ -842,6 +841,9 @@
             overflow: hidden;
             transition: var(--transition);
             backdrop-filter: blur(12px);
+            aspect-ratio: 1/1;
+            position: relative;
+            cursor: pointer;
         }
 
         .release-card:hover {
@@ -850,15 +852,7 @@
             border-color: #ff67b3;
         }
 
-        .release-image {
-            position: relative;
-            display: block;
-            overflow: hidden;
-            aspect-ratio: 16/9;
-            text-decoration: none;
-        }
-
-        .release-image img {
+        .release-card .release-image {
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -866,59 +860,276 @@
             transition: .5s;
         }
 
-        .play-overlay {
+        .release-card:hover .release-image {
+            transform: scale(1.08);
+        }
+
+        .release-card .release-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.5);
+            transition: .4s;
+            opacity: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .release-card:hover .release-overlay {
+            opacity: 1;
+            background: rgba(0, 0, 0, 0.65);
+        }
+
+        .release-card .release-overlay h4 {
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: 1.3rem;
+            margin-bottom: 4px;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .release-card .release-overlay p {
+            opacity: 0.8;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+
+        /* Etiqueta NUEVO */
+        .release-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #ff67b3;
+            color: #fff;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            padding: 4px 14px;
+            border-radius: 999px;
+            box-shadow: 0 0 20px rgba(255, 102, 179, 0.4);
+            z-index: 2;
+            text-transform: uppercase;
+            animation: badgePulse 2s infinite;
+        }
+
+        @keyframes badgePulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.08);
+            }
+        }
+
+        /* ==========================================================
+           MODAL LANZAMIENTOS
+           ========================================================== */
+        .releases-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(20px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            animation: modalFadeIn 0.5s cubic-bezier(0.2, 0.9, 0.3, 1);
+        }
+
+        .releases-modal.active {
+            display: flex;
+        }
+
+        .releases-modal .modal-close {
+            position: fixed;
+            top: 30px;
+            right: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 999px;
+            color: #fff;
+            width: 56px;
+            height: 56px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: 0.3s;
+            backdrop-filter: blur(12px);
+            display: grid;
+            place-items: center;
+            z-index: 10000;
+        }
+
+        .releases-modal .modal-close:hover {
+            background: #ff67b3;
+            transform: rotate(90deg) scale(1.1);
+            box-shadow: 0 0 40px rgba(255, 102, 178, 0.4);
+        }
+
+        .releases-modal .modal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 24px;
+            width: 100%;
+            max-width: 1400px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 20px 10px;
+        }
+
+        .releases-modal .modal-grid::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .releases-modal .modal-grid::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .releases-modal .modal-grid::-webkit-scrollbar-thumb {
+            background: #ff67b3;
+            border-radius: 999px;
+        }
+
+        .releases-modal .modal-item {
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: 0.4s;
+            aspect-ratio: 1/1;
+            animation: itemPop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .releases-modal .modal-item:nth-child(1) {
+            animation-delay: 0.02s;
+        }
+
+        .releases-modal .modal-item:nth-child(2) {
+            animation-delay: 0.04s;
+        }
+
+        .releases-modal .modal-item:nth-child(3) {
+            animation-delay: 0.06s;
+        }
+
+        .releases-modal .modal-item:nth-child(4) {
+            animation-delay: 0.08s;
+        }
+
+        .releases-modal .modal-item:nth-child(5) {
+            animation-delay: 0.10s;
+        }
+
+        .releases-modal .modal-item:nth-child(6) {
+            animation-delay: 0.12s;
+        }
+
+        .releases-modal .modal-item:nth-child(7) {
+            animation-delay: 0.14s;
+        }
+
+        .releases-modal .modal-item:nth-child(8) {
+            animation-delay: 0.16s;
+        }
+
+        .releases-modal .modal-item:nth-child(9) {
+            animation-delay: 0.18s;
+        }
+
+        .releases-modal .modal-item:nth-child(10) {
+            animation-delay: 0.20s;
+        }
+
+        .releases-modal .modal-item:nth-child(11) {
+            animation-delay: 0.22s;
+        }
+
+        .releases-modal .modal-item:nth-child(12) {
+            animation-delay: 0.24s;
+        }
+
+        .releases-modal .modal-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(255, 102, 178, 0.2);
+            border-color: #ff67b3;
+        }
+
+        .releases-modal .modal-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .releases-modal .modal-item .modal-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff67b3;
+            color: #fff;
+            font-size: 0.55rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 3px 12px;
+            border-radius: 999px;
+            box-shadow: 0 0 20px rgba(255, 102, 179, 0.3);
+            text-transform: uppercase;
+            animation: badgePulse 2s infinite;
+        }
+
+        .releases-modal .modal-item .modal-play {
             position: absolute;
             inset: 0;
             display: flex;
             justify-content: center;
             align-items: center;
-            background: rgba(0, 0, 0, .35);
+            background: rgba(0, 0, 0, 0.3);
+            opacity: 0;
             transition: .4s;
         }
 
-        .play-overlay i {
-            width: 75px;
-            height: 75px;
+        .releases-modal .modal-item:hover .modal-play {
+            opacity: 1;
+        }
+
+        .releases-modal .modal-item .modal-play i {
+            width: 60px;
+            height: 60px;
             border-radius: 50%;
             background: #ff67b3;
             color: #fff;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 28px;
-            transition: .4s;
-            box-shadow: 0 0 30px rgba(255, 102, 179, .5);
+            font-size: 24px;
+            box-shadow: 0 0 30px rgba(255, 102, 179, 0.5);
+            transition: .3s;
         }
 
-        .release-image:hover img {
-            transform: scale(1.08);
-        }
-
-        .release-image:hover .play-overlay {
-            background: rgba(0, 0, 0, .18);
-        }
-
-        .release-image:hover .play-overlay i {
+        .releases-modal .modal-item .modal-play i:hover {
             transform: scale(1.15);
-            box-shadow: 0 0 45px rgba(255, 102, 179, .9);
+            box-shadow: 0 0 50px rgba(255, 102, 179, 0.8);
         }
 
-        .release-card .release-info {
-            padding: 18px 20px 22px;
-            text-align: center;
-        }
+        @keyframes itemPop {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(20px);
+            }
 
-        .release-card .release-info h4 {
-            font-weight: 700;
-            letter-spacing: 2px;
-            font-size: 1.1rem;
-            margin-bottom: 4px;
-        }
-
-        .release-card .release-info p {
-            opacity: 0.6;
-            font-size: 0.8rem;
-            letter-spacing: 1px;
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
         }
 
         /* ==========================================================
@@ -971,12 +1182,12 @@
         }
 
         /* ==========================================================
-           MODAL
+           MODAL GALERÍA
            ========================================================== */
         .gallery-modal {
             position: fixed;
             inset: 0;
-            z-index: 9999;
+            z-index: 9998;
             background: rgba(0, 0, 0, 0.92);
             backdrop-filter: blur(20px);
             display: none;
@@ -990,19 +1201,7 @@
             display: flex;
         }
 
-        @keyframes modalFadeIn {
-            from {
-                opacity: 0;
-                transform: scale(0.95);
-            }
-
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        .modal-close {
+        .gallery-modal .modal-close {
             position: fixed;
             top: 30px;
             right: 40px;
@@ -1021,13 +1220,13 @@
             z-index: 10000;
         }
 
-        .modal-close:hover {
+        .gallery-modal .modal-close:hover {
             background: #ff67b3;
             transform: rotate(90deg) scale(1.1);
             box-shadow: 0 0 40px rgba(255, 102, 178, 0.4);
         }
 
-        .modal-grid {
+        .gallery-modal .modal-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
             gap: 24px;
@@ -1038,20 +1237,20 @@
             padding: 20px 10px;
         }
 
-        .modal-grid::-webkit-scrollbar {
+        .gallery-modal .modal-grid::-webkit-scrollbar {
             width: 6px;
         }
 
-        .modal-grid::-webkit-scrollbar-track {
+        .gallery-modal .modal-grid::-webkit-scrollbar-track {
             background: transparent;
         }
 
-        .modal-grid::-webkit-scrollbar-thumb {
+        .gallery-modal .modal-grid::-webkit-scrollbar-thumb {
             background: #ff67b3;
             border-radius: 999px;
         }
 
-        .modal-item {
+        .gallery-modal .modal-item {
             border-radius: var(--radius);
             overflow: hidden;
             border: 1px solid rgba(255, 255, 255, 0.08);
@@ -1060,105 +1259,93 @@
             animation: itemPop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) both;
         }
 
-        .modal-item:nth-child(1) {
+        .gallery-modal .modal-item:nth-child(1) {
             animation-delay: 0.02s;
         }
 
-        .modal-item:nth-child(2) {
+        .gallery-modal .modal-item:nth-child(2) {
             animation-delay: 0.04s;
         }
 
-        .modal-item:nth-child(3) {
+        .gallery-modal .modal-item:nth-child(3) {
             animation-delay: 0.06s;
         }
 
-        .modal-item:nth-child(4) {
+        .gallery-modal .modal-item:nth-child(4) {
             animation-delay: 0.08s;
         }
 
-        .modal-item:nth-child(5) {
+        .gallery-modal .modal-item:nth-child(5) {
             animation-delay: 0.10s;
         }
 
-        .modal-item:nth-child(6) {
+        .gallery-modal .modal-item:nth-child(6) {
             animation-delay: 0.12s;
         }
 
-        .modal-item:nth-child(7) {
+        .gallery-modal .modal-item:nth-child(7) {
             animation-delay: 0.14s;
         }
 
-        .modal-item:nth-child(8) {
+        .gallery-modal .modal-item:nth-child(8) {
             animation-delay: 0.16s;
         }
 
-        .modal-item:nth-child(9) {
+        .gallery-modal .modal-item:nth-child(9) {
             animation-delay: 0.18s;
         }
 
-        .modal-item:nth-child(10) {
+        .gallery-modal .modal-item:nth-child(10) {
             animation-delay: 0.20s;
         }
 
-        .modal-item:nth-child(11) {
+        .gallery-modal .modal-item:nth-child(11) {
             animation-delay: 0.22s;
         }
 
-        .modal-item:nth-child(12) {
+        .gallery-modal .modal-item:nth-child(12) {
             animation-delay: 0.24s;
         }
 
-        .modal-item:nth-child(13) {
+        .gallery-modal .modal-item:nth-child(13) {
             animation-delay: 0.26s;
         }
 
-        .modal-item:nth-child(14) {
+        .gallery-modal .modal-item:nth-child(14) {
             animation-delay: 0.28s;
         }
 
-        .modal-item:nth-child(15) {
+        .gallery-modal .modal-item:nth-child(15) {
             animation-delay: 0.30s;
         }
 
-        .modal-item:nth-child(16) {
+        .gallery-modal .modal-item:nth-child(16) {
             animation-delay: 0.32s;
         }
 
-        .modal-item:nth-child(17) {
+        .gallery-modal .modal-item:nth-child(17) {
             animation-delay: 0.34s;
         }
 
-        .modal-item:nth-child(18) {
+        .gallery-modal .modal-item:nth-child(18) {
             animation-delay: 0.36s;
         }
 
-        .modal-item:nth-child(19) {
+        .gallery-modal .modal-item:nth-child(19) {
             animation-delay: 0.38s;
         }
 
-        .modal-item:nth-child(20) {
+        .gallery-modal .modal-item:nth-child(20) {
             animation-delay: 0.40s;
         }
 
-        @keyframes itemPop {
-            from {
-                opacity: 0;
-                transform: scale(0.8) translateY(20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: scale(1) translateY(0);
-            }
-        }
-
-        .modal-item:hover {
+        .gallery-modal .modal-item:hover {
             transform: scale(1.05);
             box-shadow: 0 0 40px rgba(255, 102, 178, 0.2);
             border-color: #ff67b3;
         }
 
-        .modal-item img {
+        .gallery-modal .modal-item img {
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -1273,7 +1460,7 @@
         @media (max-width: 992px) {
             .releases-grid {
                 grid-template-columns: repeat(2, 1fr);
-                gap: 24px;
+                gap: 20px;
             }
 
             .platforms-grid {
@@ -1424,11 +1611,11 @@
 
             .releases-grid {
                 grid-template-columns: 1fr;
-                gap: 20px;
+                gap: 16px;
             }
 
-            .release-card .release-info h4 {
-                font-size: 1rem;
+            .release-card {
+                aspect-ratio: 4/3;
             }
 
             .gallery-hero {
@@ -1444,14 +1631,14 @@
                 padding: 12px;
             }
 
-            .modal-grid {
+            .gallery-modal .modal-grid {
                 grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
                 gap: 14px;
                 max-height: 80vh;
                 padding: 10px 4px;
             }
 
-            .modal-close {
+            .gallery-modal .modal-close {
                 top: 16px;
                 right: 16px;
                 width: 44px;
@@ -1459,8 +1646,23 @@
                 font-size: 1.4rem;
             }
 
-            .modal-item {
-                border-radius: 14px;
+            .releases-modal {
+                padding: 12px;
+            }
+
+            .releases-modal .modal-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+                gap: 14px;
+                max-height: 80vh;
+                padding: 10px 4px;
+            }
+
+            .releases-modal .modal-close {
+                top: 16px;
+                right: 16px;
+                width: 44px;
+                height: 44px;
+                font-size: 1.4rem;
             }
 
             .gallery-click-hint {
@@ -1539,12 +1741,25 @@
                 font-size: 2rem;
             }
 
-            .modal-grid {
+            .gallery-modal .modal-grid {
                 grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
                 gap: 10px;
             }
 
-            .modal-close {
+            .releases-modal .modal-grid {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+                gap: 10px;
+            }
+
+            .gallery-modal .modal-close {
+                width: 38px;
+                height: 38px;
+                font-size: 1.2rem;
+                top: 10px;
+                right: 10px;
+            }
+
+            .releases-modal .modal-close {
                 width: 38px;
                 height: 38px;
                 font-size: 1.2rem;
@@ -1698,9 +1913,7 @@
     <!-- ====== CONTROLES SUPERIORES ====== -->
     <header class="top-controls">
         <div class="logo" id="logoContainer">
-            <img id="logoImg"
-                src="images/JeanD SandMAN png.png"
-                alt="JeanD" />
+            <img id="logoImg" src="images/JeanD SandMAN png.png" alt="JeanD" />
             <span class="logo-tooltip">🖼️ Haz doble clic para cambiar</span>
         </div>
         <div class="interactive-buttons">
@@ -1788,77 +2001,59 @@
 
     <div class="section-divider"></div>
 
-    <!-- ====== LANZAMIENTOS - CON FORMATO EMBED CORRECTO ====== -->
+    <!-- ====== LANZAMIENTOS - CON MODAL Y ETIQUETA "NUEVO" ====== -->
+    <!-- ====== LANZAMIENTOS - CON MODAL Y ETIQUETA "NUEVO" ====== -->
     <section id="releases" class="fade-section">
-        <h2 class="section-title"><i class="fas fa-fire"></i> NUEVOS LANZAMIENTOS</h2>
-        <p class="music-description">Los últimos videos musicales de JeanD.</p>
-        <div class="releases-grid">
+        <h2 class="section-title"><i class="fas fa-fire"></i> LANZAMIENTOS DESTACADOS</h2>
+        <p class="music-description">Haz clic en la imagen para ver más lanzamientos.</p>
 
-            <!-- Tarjeta 1: ROSA -->
-            <div class="release-card">
-                <a class="release-image" href="https://youtu.be/s4VwFUQNFpk?si=9o82RucuvykeG6VW" target="_blank">
-                    <img src="images/ROSA-PORTADA.png" alt="ROSA">
-                    <div class="play-overlay"><i class="fas fa-play"></i></div>
-                </a>
-                <div class="release-info">
-                    <h4>🌸 ROSA</h4>
-                    <p> JeanD · 333 GANG</p>
+        <!-- IGUAL QUE LA GALERÍA -->
+        <div
+            style="display: flex; justify-content: center; align-items: center; margin: 30px auto 0; max-width: 500px;">
+            <div class="release-card" data-index="0"
+                style="width: 100%; aspect-ratio: 1/1; border-radius: 22px; overflow: hidden; position: relative; cursor: pointer; background: var(--glass); border: 1px solid var(--border); transition: var(--transition);">
+                <span class="release-badge"
+                    style="position: absolute; top: 12px; right: 12px; background: #ff67b3; color: #fff; font-size: 0.65rem; font-weight: 700; letter-spacing: 2px; padding: 4px 14px; border-radius: 999px; box-shadow: 0 0 20px rgba(255, 102, 179, 0.4); z-index: 2; text-transform: uppercase; animation: badgePulse 2s infinite;">toca para ver
+                más</span>
+                <img class="release-image" src="images/foto5.jpg" alt="Lanzamientos"
+                    style="width: 100%; height: 100%; object-fit: cover; display: block; transition: .5s;">
+                <div class="release-overlay"
+                    style="position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; background: rgba(0, 0, 0, 0.5); transition: .4s; opacity: 0; padding: 20px; text-align: center;">
+                    <h4
+                        style="font-weight: 700; letter-spacing: 2px; font-size: 1.3rem; margin-bottom: 4px; color: #fff; text-shadow: 0 0 20px rgba(0,0,0,0.5);">
+                        CANCIONES DESTACADAS</h4>
+                    <p style="opacity: 0.8; font-size: 0.8rem; letter-spacing: 1px; color: #fff;">JeanD · 333 GANG</p>
                 </div>
             </div>
-
-            <!-- Tarjeta 2: Vape -->
-            <div class="release-card">
-                <a class="release-image" href="https://youtu.be/H4z820Kjm7A?si=zprW0WqsSSeyvPIn" target="_blank">
-                    <img src="images/DONDE ESTAS PORTADA.jpg" alt="Vape">
-                    <div class="play-overlay"><i class="fas fa-play"></i></div>
-                </a>
-                <div class="release-info">
-                    <h4>Donde estas?🧬</h4>
-                    <p> JeanD · 333 GANG</p>
-                </div>
-            </div>
-
-            <!-- Tarjeta 3: CARMESI -->
-            <div class="release-card">
-                <a class="release-image" href="https://youtu.be/0w_yXZnUB74?si=RgN7s3-dfgt0LMWe" target="_blank">
-                    <img src="images/UCIFER-PORTADA.jpg" alt="CARMESI">
-                    <div class="play-overlay"><i class="fas fa-play"></i></div>
-                </a>
-                <div class="release-info">
-                    <h4>Lucifer🔪 </h4>
-                    <p> JeanD · 333 GANG</p>
-                </div>
-            </div>
-
         </div>
     </section>
 
+    </section>
+
     <div class="section-divider"></div>
-<!-- ====== GALERÍA ====== -->
-<section id="gallery" class="fade-section">
-    <h2 class="section-title">
-        <i class="fas fa-cross"></i> UNIVERSO VISUAL
-    </h2>
 
-    <p class="gallery-description">
-        Haz clic en la imagen para explorar el universo completo de JeanD.
-    </p>
+    <!-- ====== GALERÍA ====== -->
+    <section id="gallery" class="fade-section">
+        <h2 class="section-title">
+            <i class="fas fa-cross"></i> UNIVERSO VISUAL
+        </h2>
 
-    <div class="gallery-hero">
-        <img
-            id="galleryHeroImg"
-            class="gallery-hero-img"
-            src="images/foto1.jpg"
-            alt="Galería JeanD">
-    </div>
+        <p class="gallery-description">
+            Haz clic en la imagen para explorar el universo completo de JeanD.
+        </p>
 
-    <p class="gallery-click-hint">
-        <i class="fas fa-hand-pointer"></i>
-        Toca la imagen para ver 20 obras
-    </p>
-</section>
+        <div class="gallery-hero">
+            <img id="galleryHeroImg" class="gallery-hero-img" src="images/foto1.jpg" alt="Galería JeanD">
+        </div>
 
-<div class="section-divider"></div>
+        <p class="gallery-click-hint">
+            <i class="fas fa-hand-pointer"></i>
+            Toca la imagen para ver más 
+        </p>
+    </section>
+
+    <div class="section-divider"></div>
+
     <!-- ====== FOOTER ====== -->
     <footer id="contact" class="fade-section">
         <p class="contact-title">TRABAJEMOS JUNTOS</p>
@@ -1873,10 +2068,18 @@
         </div>
     </footer>
 
+    <!-- ====== MODAL LANZAMIENTOS ====== -->
+    <div class="releases-modal" id="releasesModal">
+        <button class="modal-close" id="releasesModalClose"><i class="fas fa-times"></i></button>
+        <div class="modal-grid" id="releasesModalGrid">
+            <!-- Generado por JS -->
+        </div>
+    </div>
+
     <!-- ====== MODAL GALERÍA ====== -->
     <div class="gallery-modal" id="galleryModal">
-        <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
-        <div class="modal-grid" id="modalGrid">
+        <button class="modal-close" id="galleryModalClose"><i class="fas fa-times"></i></button>
+        <div class="modal-grid" id="galleryModalGrid">
             <!-- 20 items generados por JS -->
         </div>
     </div>
@@ -1896,9 +2099,16 @@
             const bgMusic = document.getElementById("bg-music");
             const musicBtn = document.getElementById("bg-music-btn");
             const musicIcon = musicBtn.querySelector('i');
-            const modal = document.getElementById('galleryModal');
-            const modalGrid = document.getElementById('modalGrid');
-            const modalClose = document.getElementById('modalClose');
+
+            // Modales
+            const releasesModal = document.getElementById('releasesModal');
+            const releasesModalGrid = document.getElementById('releasesModalGrid');
+            const releasesModalClose = document.getElementById('releasesModalClose');
+
+            const galleryModal = document.getElementById('galleryModal');
+            const galleryModalGrid = document.getElementById('galleryModalGrid');
+            const galleryModalClose = document.getElementById('galleryModalClose');
+
             const galleryHeroImg = document.getElementById('galleryHeroImg');
             const scrollTopBtn = document.getElementById('scrollTopBtn');
             const scrollProgress = document.getElementById('scrollProgress');
@@ -1914,7 +2124,7 @@
             visitorCount.textContent = visits;
 
             // ==========================================================
-            // CONFIGURACIÓN AUDIO DE FONDO (NATIVO)
+            // CONFIGURACIÓN AUDIO DE FONDO
             // ==========================================================
             bgMusic.volume = 0.35;
 
@@ -1962,10 +2172,75 @@
             });
 
             // ==========================================================
+            // DATOS DE LANZAMIENTOS
+            // ==========================================================
+            const releasesData = [
+                { title: '🌸 ROSA', desc: 'JeanD · 333 GANG', img: 'images/ROSA-PORTADA.png', url: 'https://youtu.be/s4VwFUQNFpk?si=9o82RucuvykeG6VW', new: true },
+                { title: '🧬 Donde estas?', desc: 'JeanD · 333 GANG', img: 'images/DONDE ESTAS PORTADA.jpg', url: 'https://youtu.be/H4z820Kjm7A?si=zprW0WqsSSeyvPIn', new: false },
+                { title: 'OEAZAEL SESSIONS #3', desc: 'JeanD · 333 GANG', img: 'images/SESSION-3-PORTADA.png', url: 'https://youtu.be/Qh-tsFElZIM?si=EE7xSetWICtsGTtW', new: true },
+                { title: ' w33d ', desc: 'JeanD · 333 GANG', img: 'images/W33D-PORTADA.png', url: 'https://youtu.be/jdNkGlPTMPo?si=RsrlIww8UDcJVrGI', new: true },
+                { title: '🔪 Lucifer', desc: 'JeanD · 333 GANG', img: 'images/UCIFER-PORTADA.jpg', url: 'https://youtu.be/0w_yXZnUB74?si=RgN7s3-dfgt0LMWe', new: false },
+                
+            ];
+
+            // ==========================================================
+            // GENERAR MODAL DE LANZAMIENTOS
+            // ==========================================================
+            function generateReleasesModal() {
+                releasesModalGrid.innerHTML = '';
+                releasesData.forEach((item, index) => {
+                    const div = document.createElement('div');
+                    div.className = 'modal-item';
+                    div.innerHTML = `
+                        <img src="${item.img}" alt="${item.title}">
+                        ${item.new ? '<span class="modal-badge">NUEVO</span>' : ''}
+                        <div class="modal-play" onclick="window.open('${item.url}', '_blank')">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    `;
+                    // También al hacer clic en la imagen
+                    div.addEventListener('click', () => {
+                        window.open(item.url, '_blank');
+                    });
+                    releasesModalGrid.appendChild(div);
+                });
+            }
+
+            // ==========================================================
+            // ABRIR MODAL DE LANZAMIENTOS
+            // ==========================================================
+            function openReleasesModal() {
+                releasesModal.classList.add('active');
+                body.style.overflow = 'hidden';
+                const items = releasesModalGrid.querySelectorAll('.modal-item');
+                items.forEach((el, idx) => {
+                    el.style.animation = 'none';
+                    el.offsetHeight;
+                    el.style.animation = `itemPop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) ${idx * 0.025}s both`;
+                });
+            }
+
+            function closeReleasesModal() {
+                releasesModal.classList.remove('active');
+                body.style.overflow = '';
+            }
+
+            // Eventos para el modal de lanzamientos
+            document.querySelectorAll('.release-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    openReleasesModal();
+                });
+            });
+
+            releasesModalClose.addEventListener('click', closeReleasesModal);
+            releasesModal.addEventListener('click', (e) => {
+                if (e.target === releasesModal) closeReleasesModal();
+            });
+
+            // ==========================================================
             // GENERAR GALERÍA MODAL (20 imágenes)
             // ==========================================================
             const galleryImages = [
-                "images/foto11.jpg",
                 "images/foto2.jpg",
                 "images/foto3.jpg",
                 "images/foto4.jpg",
@@ -1979,26 +2254,28 @@
                 "images/foto12.jpg"
             ];
 
-            galleryImages.forEach(src => {
+            // Repetir para llegar a 12
+            const fullGallery = [];
+            for (let i = 0; i < 12; i++) {
+                fullGallery.push(galleryImages[i % galleryImages.length]);
+            }
 
+            fullGallery.forEach(src => {
                 const div = document.createElement("div");
                 div.className = "modal-item";
-
                 const img = document.createElement("img");
                 img.src = src;
-
                 div.appendChild(img);
-
-                modalGrid.appendChild(div);
-
+                galleryModalGrid.appendChild(div);
             });
+
             // ==========================================================
-            // MODAL
+            // ABRIR MODAL DE GALERÍA
             // ==========================================================
-            function openModal() {
-                modal.classList.add('active');
+            function openGalleryModal() {
+                galleryModal.classList.add('active');
                 body.style.overflow = 'hidden';
-                const items = modalGrid.querySelectorAll('.modal-item');
+                const items = galleryModalGrid.querySelectorAll('.modal-item');
                 items.forEach((el, idx) => {
                     el.style.animation = 'none';
                     el.offsetHeight;
@@ -2006,19 +2283,27 @@
                 });
             }
 
-            function closeModal() {
-                modal.classList.remove('active');
+            function closeGalleryModal() {
+                galleryModal.classList.remove('active');
                 body.style.overflow = '';
             }
 
-            galleryHeroImg.addEventListener('click', openModal);
-            modalClose.addEventListener('click', closeModal);
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) closeModal();
+            galleryHeroImg.addEventListener('click', openGalleryModal);
+            galleryModalClose.addEventListener('click', closeGalleryModal);
+            galleryModal.addEventListener('click', (e) => {
+                if (e.target === galleryModal) closeGalleryModal();
             });
             document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') closeModal();
+                if (e.key === 'Escape') {
+                    closeReleasesModal();
+                    closeGalleryModal();
+                }
             });
+
+            // ==========================================================
+            // GENERAR MODAL DE LANZAMIENTOS
+            // ==========================================================
+            generateReleasesModal();
 
             // ==========================================================
             // SCROLL PROGRESS BAR
@@ -2107,7 +2392,7 @@
             console.log('🖼️ Doble clic en el logo para cambiarlo');
             console.log('📊 Contador de visitas activo');
             console.log('🎵 Música de fondo con reproductor nativo HTML5');
-            console.log('🎵 Lanzamientos: ROSA, Vape, CARMESI - FORMATO EMBED CORRECTO');
+            console.log('🎵 Lanzamientos con modal y etiqueta NUEVO');
 
         });
     </script>
